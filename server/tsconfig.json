@@ -5,9 +5,9 @@
     "module": "CommonJS",
     "moduleResolution": "Node",
     "esModuleInterop": true,
-    "types": ["node"],
-    "rootDir": "src",
+    "types": ["node", "mocha"],
+    "rootDir": ".",
     "outDir": "dist"
   },
-  "include": ["src"]
+  "include": ["src", "test"]
 }

@@ -4,20 +4,34 @@
   "version": "0.0.0",
   "scripts": {
     "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "test": "cross-env NODE_ENV=test mocha",
+    "test:coverage": "cross-env NODE_ENV=test c8 mocha"
   },
   "dependencies": {
     "express": "5.3.0",
+    "mongoose": "9.13.6",
     "pino": "10.4.0",
     "pino-http": "11.0.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@types/chai": "5.2.3",
     "@types/express": "5.0.6",
+    "@types/mocha": "10.0.10",
     "@types/node": "22.20.8",
+    "@types/sinon": "22.0.2",
+    "@types/supertest": "7.2.1",
+    "c8": "12.0.0",
+    "chai": "6.3.0",
+    "cross-env": "10.1.0",
+    "mocha": "11.8.2",
+    "mongodb-memory-server": "12.1.0",
     "pino-pretty": "13.2.0",
+    "sinon": "22.1.0",
+    "supertest": "7.3.2",
     "tsx": "4.23.16"
   }
 }
