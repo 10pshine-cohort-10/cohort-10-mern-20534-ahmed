@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
+import type { SerializedRequest } from 'pino';
 import { pinoHttp } from 'pino-http';
 
 import { logger } from '../lib/logger';
@@ -15,5 +16,12 @@ export const requestLogger = pinoHttp({
     if (err || res.statusCode >= 500) return 'error';
     if (res.statusCode >= 400) return 'warn';
     return 'info';
+  },
+  serializers: {
+    req: (req: SerializedRequest) => ({
+      id: req.id,
+      method: req.method,
+      url: req.url.split('?')[0],
+    }),
   },
 });
