@@ -24,6 +24,10 @@ function mapError(err: unknown): MappedError {
     return { status: 413, code: 'PAYLOAD_TOO_LARGE', message: 'Request body too large' };
   }
 
+  if (e.type === 'charset.unsupported' || e.type === 'encoding.unsupported') {
+    return { status: 415, code: 'UNSUPPORTED_MEDIA_TYPE', message: 'Unsupported media type' };
+  }
+
   if (e.code === 11000) {
     return { status: 409, code: 'CONFLICT', message: 'Resource already exists' };
   }

@@ -61,6 +61,15 @@ describe('errorHandler middleware', () => {
     expect(json.firstCall.args[0].error.code).to.equal('PAYLOAD_TOO_LARGE');
   });
 
+  it('maps an unsupported charset to status 415', () => {
+    const { req, res, next, status, json } = fakeReqRes();
+
+    errorHandler({ type: 'charset.unsupported' }, req, res, next);
+
+    expect(status.calledWith(415)).to.equal(true);
+    expect(json.firstCall.args[0].error.code).to.equal('UNSUPPORTED_MEDIA_TYPE');
+  });
+
   it('maps a Mongo duplicate key error to status 409', () => {
     const { req, res, next, status, json } = fakeReqRes();
 
