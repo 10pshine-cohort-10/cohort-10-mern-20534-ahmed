@@ -1,0 +1,6 @@
+{
+  "require": ["tsx"],
+  "file": ["test/setup.ts"],
+  "spec": ["src/**/*.test.ts"],
+  "timeout": 20000
+}
